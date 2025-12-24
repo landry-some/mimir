@@ -1,4 +1,4 @@
-// kallm - LLM Semantic Cache
+// mimir - LLM Semantic Cache
 //
 // A drop-in proxy that caches LLM API responses using semantic similarity,
 // reducing costs and latency for repeated or similar queries.
@@ -14,11 +14,11 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/aqstack/kallm/internal/cache"
-	"github.com/aqstack/kallm/internal/config"
-	"github.com/aqstack/kallm/internal/embedding"
-	"github.com/aqstack/kallm/internal/logger"
-	"github.com/aqstack/kallm/internal/proxy"
+	"github.com/aqstack/mimir/internal/cache"
+	"github.com/aqstack/mimir/internal/config"
+	"github.com/aqstack/mimir/internal/embedding"
+	"github.com/aqstack/mimir/internal/logger"
+	"github.com/aqstack/mimir/internal/proxy"
 )
 
 var (
@@ -33,7 +33,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Printf("kallm %s (commit: %s, built: %s)\n", version, commit, date)
+		fmt.Printf("mimir %s (commit: %s, built: %s)\n", version, commit, date)
 		os.Exit(0)
 	}
 
@@ -43,7 +43,7 @@ func main() {
 	// Setup logger
 	log := logger.New(cfg.LogJSON)
 
-	log.Info("starting kallm",
+	log.Info("starting mimir",
 		"version", version,
 		"port", cfg.Port,
 		"similarity_threshold", cfg.SimilarityThreshold,
